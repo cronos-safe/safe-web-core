@@ -17,6 +17,21 @@ export const LIFI_WIDGET_URL = process.env.NEXT_PUBLIC_LIFI_WIDGET_URL || 'https
 export const OZ_SAFE_UTILS_URL = 'https://safeutils.openzeppelin.com'
 export const PROTOFIRE_SAFE_UTILS_URL = 'https://safeutils.protofire.io'
 
+// Sunset banners per chain ID
+export type SunsetBanner = { title: string; description: string; linkLabel?: string; linkHref?: string }
+
+const CRONOS_ZKEVM_SUNSET_BANNER: SunsetBanner = {
+  title: 'Cronos zkEVM is shutting down on June 3, 2027.',
+  description: 'Please use the zkEVM Bridge to withdraw your assets from your Safe before this date.',
+  linkLabel: 'Learn more',
+  linkHref: 'https://zkevm.cronos.org/',
+}
+
+export const SUNSET_BANNERS: Record<string, SunsetBanner> = {
+  '388': CRONOS_ZKEVM_SUNSET_BANNER, // Cronos zkEVM Mainnet
+  '240': CRONOS_ZKEVM_SUNSET_BANNER, // Cronos zkEVM Testnet V3
+}
+
 // TODO: move to types
 export interface TemplateConfig {
   EIP155: boolean
